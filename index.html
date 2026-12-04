@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הספר של איילת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, cheeky, personal — a husband's love letter disguised as the official manual.
+   IDEA: the 358-page Israeli owner's manual, distilled into one searchable page with its own drawings.
+   PICTURE: the S05 from the manual cover, recoloured grey like Ayelet's; the manual's line drawings on every card.
+   COLOUR and TYPE: paper white, the car's silver-grey, one coral accent; Rubik display + Assistant body.
+   LAYOUT: photo hero, sticky search, chapter tiles, screen-menu explorer, illustrated cards, spec table, personal card. */
+:root{color-scheme:light;--bg:#f5f6f8;--ink:#17202b;--mut:#5b6573;--card:#fff;--line:#e1e5ea;--gr:#2f3742;--sil:#e9ecf0;--acc:#ff6a3d;--acc-ink:#c2410c;--soft:#fff2ec;--mark:#ffe1d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(26px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){body{font-size:16.5px}table{font-size:14.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(180deg,#dfe8f2 0%,#f3f1ee 75%,var(--bg) 100%);padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+.kick{font-weight:700;color:var(--acc-ink);font-size:16px;margin-bottom:10px}
+.hero h1{font-size:clamp(40px,6vw,62px);font-weight:800;letter-spacing:-.5px;color:var(--gr)}
+.hero p{font-size:18px;color:#3d4653;max-width:34em;margin:16px 0 0}
+.sig{font-size:15px;color:var(--mut);margin-top:12px}
+.hfig{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(20,30,45,.45);background:#cfd8e3;aspect-ratio:1400/631}
+.hfig img{width:100%;height:100%;object-fit:cover;display:block}
+.hcap{font-size:13.5px;color:var(--mut);margin-top:8px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr;gap:18px}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="kick">דיפאל S05 Max · חשמלית · אפורה</div>
+   <h1>הספר של איילת</h1>
+   <p>כל מה שבספר הרכב הרשמי – 358 עמודים – מזוקק לדף אחד: מה כל כפתור עושה, איפה כל דבר במסך, איך טוענים, ומה עושים כשהרכב מצפצף בלי סיבה. אותו תוכן, יותר צחוק, פחות כוכביות.</p>
+   <div class="sig">נכתב באהבה על ידי זיו. ולמה דווקא דף אינטרנט? כי לרכב הזה אין תא כפפות. ברצינות.</div>
+  </div>
+  <div>
+   <figure class="hfig"><img id="heroImg" src="img/hero.jpg" alt="דיפאל S05 אפורה בנסיעה"></figure>
+   <div class="hcap" id="heroCap">התמונה מתוך ספר הרכב, בצבע אפור כמו של איילת. אפשר להחליף אותה בתמונה שלך בפרק "התמונות שלי".</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.sbar{position:sticky;top:0;z-index:20;background:rgba(245,246,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);margin-top:clamp(20px,3vw,36px)}
+.sbox{max-width:1240px;margin:0 auto;position:relative}
+.sin{width:100%;font:inherit;font-size:17px;padding:11px 46px 11px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:50px}
+.sin:focus{outline:none;border-color:var(--acc)}
+.sico{position:absolute;top:50%;right:14px;transform:translateY(-50%);width:22px;height:22px;color:var(--mut);pointer-events:none}
+.res{position:absolute;inset-inline:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(20,30,45,.18);max-height:min(62vh,520px);overflow:auto;display:none}
+.res.on{display:block}
+.res button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 16px;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+.res button:hover,.res button:focus-visible,.res button.sel{background:var(--soft);outline:none}
+.res b{display:block;font-family:Rubik;font-weight:500;font-size:16px}.res small{display:block;color:var(--mut);font-size:14px}
+.res .none{padding:16px;color:var(--mut)}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+</style>
+<div class="sbar">
+ <div class="sbox">
+  <svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+  <input id="q" class="sin" type="search" autocomplete="off" enterkeyhint="search" placeholder="מה רצית לדעת, איילת?" aria-label="חיפוש במדריך">
+  <div id="res" class="res" role="listbox"></div>
+ </div>
+</div>
+
+<style>
+.navsec{padding-top:22px;padding-bottom:8px}
+.lbl{font-family:Rubik;font-weight:500;font-size:15px;color:var(--mut);margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.tiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:86px;padding:10px 6px;background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;text-align:center;line-height:1.2}
+.tiles a:hover,.tiles a:focus-visible{border-color:var(--acc);outline:none}
+.tiles svg{width:28px;height:28px;color:var(--acc-ink)}
+.sugg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:18px}
+.sugg button{font:inherit;font-size:15px;text-align:start;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.sugg button:hover,.sugg button:focus-visible{border-color:var(--acc);outline:none}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tiles a{min-height:78px;font-size:14px}.sugg{grid-template-columns:repeat(2,minmax(0,1fr))}.sugg button{font-size:14px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-key" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="14" height="26" rx="6"/><circle cx="16" cy="11" r="2.4"/><path d="M13 19h6M13 23h6"/></symbol>
+ <symbol id="i-screen" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="7" width="26" height="16" rx="3"/><path d="M12 28h8M16 23v5"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M9 11h14M9 16h14M9 21h9"/></symbol>
+ <symbol id="i-wheel" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3"/><path d="M4.5 14h8.5M19 14h8.5M16 19v9"/></symbol>
+ <symbol id="i-plug" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3 8 18h8l-1 11 9-16h-8z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7z"/><path d="m11 16 4 4 7-8"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="9" width="26" height="17" rx="3"/><circle cx="16" cy="17.5" r="5"/><path d="M11 9l2-4h6l2 4"/></symbol>
+ <symbol id="i-box" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 10 16 4l12 6v12l-12 6-12-6z"/><path d="M4 10l12 6 12-6M16 16v12"/></symbol>
+ <symbol id="i-seat" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 4c3 0 4 2 4 5l-1 10h9c2 0 3 1 3 3v2H9c-2 0-3-1-3-3l1-14c0-2 1-3 3-3z"/><path d="M12 24v4M22 24v4"/></symbol>
+ <symbol id="i-wrench" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 4a7 7 0 0 0-6 9L4 23l5 5 10-10a7 7 0 0 0 9-6l-4 1-3-3 1-4z"/></symbol>
+ <symbol id="i-sos" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M16 4 29 27H3z"/><path d="M16 12v7M16 23v.5"/></symbol>
+ <symbol id="i-table" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M4 12h24M4 19h24M14 5v22"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M16 27S4 20 4 11a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 9-12 16-12 16z"/></symbol>
+ <symbol id="i-photo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="6" width="26" height="20" rx="3"/><circle cx="11" cy="13" r="2.5"/><path d="m5 24 8-7 5 5 4-3 6 5"/></symbol>
+</svg>
+<nav class="band navsec" aria-label="פרקים">
+ <div class="wrap">
+  <div class="lbl">לאן נוסעים?</div>
+  <div class="tiles">
+   <a href="#ch-start"><svg><use href="#i-heart"/></svg>יום ראשון</a>
+   <a href="#ch-key"><svg><use href="#i-key"/></svg>מפתח ודלתות</a>
+   <a href="#ch-cockpit"><svg><use href="#i-screen"/></svg>תא הנהגת</a>
+   <a href="#ch-menus"><svg><use href="#i-menu"/></svg>כל תפריטי המסך</a>
+   <a href="#ch-drive"><svg><use href="#i-wheel"/></svg>נהיגה</a>
+   <a href="#ch-charge"><svg><use href="#i-plug"/></svg>טעינה וסוללה</a>
+   <a href="#ch-safety"><svg><use href="#i-shield"/></svg>בטיחות</a>
+   <a href="#ch-park"><svg><use href="#i-cam"/></svg>חניה ומצלמות</a>
+   <a href="#ch-cargo"><svg><use href="#i-box"/></svg>מטען ושקעים</a>
+   <a href="#ch-comfort"><svg><use href="#i-seat"/></svg>נוחות ומיזוג</a>
+   <a href="#ch-care"><svg><use href="#i-wrench"/></svg>תחזוקה</a>
+   <a href="#ch-sos"><svg><use href="#i-sos"/></svg>חירום</a>
+   <a href="#ch-spec"><svg><use href="#i-table"/></svg>המספרים</a>
+   <a href="#ch-photos"><svg><use href="#i-photo"/></svg>התמונות שלי</a>
+   <a href="#ch-mine"><svg><use href="#i-heart"/></svg>הפרטים שלי</a>
+  </div>
+  <div class="sugg" id="sugg">
+   <button>איך מכוונים מראות</button><button>כמה עולה טעינה</button><button>הכפתור של הוינקרים</button><button>למה הוא מצפצף</button><button>מצב קמפינג</button><button>איך פותחים בגאז׳ קדמי</button><button>כפתורים בהגה</button><button>לחץ אוויר</button>
+  </div>
+ </div>
+</nav>
+
+<style>
+.ch{padding-top:30px;padding-bottom:30px}
+.chh{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.chh>svg{flex:none;width:54px;height:54px;border-radius:16px;background:var(--soft);color:var(--acc-ink);padding:12px}
+.chh h2{font-size:clamp(27px,3.4vw,40px);color:var(--gr)}.chh p{margin:4px 0 0;color:var(--mut);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.it{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;transition:box-shadow .4s,border-color .4s;overflow:hidden}
+.it h3{font-size:19px;font-weight:700;margin-bottom:8px;color:var(--gr)}
+.it p{margin:0 0 6px}.it ul,.it ol{margin:4px 0 6px;padding-inline-start:20px}.it li{margin-bottom:3px}
+.wink{display:block;margin-top:10px;font-size:15px;color:var(--acc-ink);font-weight:600}
+.it.flash{border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,106,61,.3)}
+.alt{background:var(--sil)}
+.n{white-space:nowrap;font-weight:700}
+.en{direction:ltr;unicode-bidi:isolate;background:var(--sil);border-radius:6px;padding:0 5px;font-size:.9em}
+.pic{margin:-18px -20px 14px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:center;align-items:center;min-height:120px}
+.pic img{display:block;max-width:100%;max-height:230px;object-fit:contain}
+.pic.wide img{max-height:none;width:100%}
+.day1{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.day1 div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.day1 b{display:block;font-family:Rubik;font-size:18px;margin-bottom:4px;color:var(--acc-ink)}
+.day1 span{font-size:15.5px;color:#3d4653}
+</style>
+<main>
+<section class="band ch" id="ch-start" data-ch="יום ראשון">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-heart"/></svg><div><h2>שישה דברים ליום הראשון</h2><p>אם אין זמן לקרוא הכול – אלה חוסכים את רוב ה"רגע, מה זה?!" בשבוע הראשון.</p></div></div>
+  <div class="day1">
+   <div><b>אין כפתור התנעה</b><span>נכנסים עם המפתח, בלם, ידית ימין למטה ל-D. כשיוצאים ונועלים – הרכב נכבה לבד.</span></div>
+   <div><b>המהירות למעלה במסך</b><span>אין שעונים מאחורי ההגה. המהירות בראש המסך הגדול, ובגרסת Max גם על השמשה.</span></div>
+   <div><b>מראות דרך המסך</b><span>בוחרים מראה במודל הרכב שבמסך ומכוונים עם הכפתורים שעל ההגה.</span></div>
+   <div><b>הוינקרים בתקרה</b><span>ליד אורות הקריאה, יחד עם כפתור SOS. שווה לאתר אותם עכשיו.</span></div>
+   <div><b>פרונק: ידית משמאל למטה</b><span>מושכים פעמיים את הידית בתחתית הדשבורד בצד שמאל.</span></div>
+   <div><b>מצלמת הדרך כבויה</b><span>ההקלטה הרציפה כבויה כברירת מחדל. מדליקים פעם אחת – וזהו.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band ch alt" id="ch-key" data-ch="מפתח ודלתות">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-key"/></svg><div><h2>מפתח, דלתות וחלונות</h2><p>הפרק שבו הרכב מזהה אותך כבר מרחוק.</p></div></div>
+  <div class="grid">
+   <article class="it" id="smart-key" data-k="מפתח חכם שלט כפתורים במפתח נעילה פתיחה איתור רכב חיפוש רכב סוללה של מפתח CR2032"><figure class="pic"><img src="img/key.jpg" alt="המפתח החכם" loading="lazy"></figure><h3>ארבעת הכפתורים במפתח</h3><ul><li><b>פתיחה</b> – לחיצה ארוכה (2 שניות) מורידה את כל החלונות.</li><li><b>נעילה</b> – לחיצה ארוכה מרימה את כל החלונות.</li><li><b>דלת המטען</b> – שתי לחיצות תוך 2 שניות פותחות או סוגרות.</li><li><b>איתור רכב</b> – צפירה והבהוב כדי למצוא אותו בחניון.</li></ul><p>שתי לחיצות על "נעילה" עושות גם הן איתור. החזקת פתיחה+נעילה יחד 4 שניות מחליפה בין פתיחת כל הדלתות לפתיחת דלת הנהגת בלבד. סוללה: CR2032.</p><span class="wink">חניון קניון, קומה מינוס 3, אין לך מושג איפה חנית? כפתור הרמקול. אין על מה.</span></article>
+   <article class="it" id="keyless" data-k="כניסה ללא מפתח קיילס התקרבות נעילה אוטומטית כשמתרחקים טווח זיהוי"><figure class="pic"><img src="img/key-zones.jpg" alt="אזורי זיהוי המפתח" loading="lazy"></figure><h3>נפתח כשמתקרבים, ננעל כשמתרחקים</h3><p>מסביב לרכב יש אזורי זיהוי. כשהמפתח נכנס לטווח – הרכב נפתח; כשכל הדלתות סגורות ומתרחקים – הוא ננעל לבד. מגדירים ב: מרכז הרכב ← <span class="en">Body</span> ← <span class="en">Seats, Doors and Windows</span>.</p><p>טלפון או מחשב צמודים למפתח בתיק עלולים להפריע לזיהוי.</p></article>
+   <article class="it" id="start-stop" data-k="התנעה הדלקה כיבוי הרכב סטארט ready להדליק לכבות איך מכבים"><h3>הדלקה וכיבוי</h3><p><b>הדלקה:</b> פותחים את הרכב והוא מתעורר. בהילוך P, לוחצים על הבלם ונדלק <span class="en">READY</span> – אפשר לנסוע.</p><p><b>כיבוי:</b> ב-P, כשאף אחד לא יושב מקדימה וכל הדלתות סגורות, נעילה עם המפתח מכבה את הרכב. או: מרכז הרכב ← <span class="en">Safety Maintenance</span> ← <span class="en">One-Click Power Off</span>.</p><p>אם פתחת ולא נכנסת תוך 30 שניות – הרכב חוזר וננעל. אי אפשר להתניע בזמן טעינה.</p></article>
+   <article class="it" id="handles" data-k="ידיות נסתרות ידית דלת לא יוצאת פתיחת דלת שקועות נעילה אוטומטית בנסיעה ידית פנימית"><figure class="pic"><img src="img/handle.jpg" alt="ידית הדלת" loading="lazy"></figure><h3>הידיות שמתחבאות</h3><p>בפתיחה הידיות יוצאות מעצמן – מושכים ופותחים. בנסיעה הן נכנסות ב-3 קמ״ש, והדלתות ננעלות ב-20 קמ״ש.</p><p>מבפנים, כשהדלת נעולה: מושכים את הידית הפנימית <b>פעמיים</b>.</p><span class="wink">דלתות ללא מסגרת לחלון – החלון יורד טיפה כשפותחים. זה לא שבור, זה אלגנטי.</span></article>
+   <article class="it" id="windows" data-k="חלונות חשמל חלון נעילת חלונות פתיחה בנגיעה אחת חלון תקוע מניעת היתפסות"><figure class="pic"><img src="img/windows.jpg" alt="מתגי החלונות" loading="lazy"></figure><h3>חלונות</h3><p>לחיצה עדינה – תנועה מבוקרת; לחיצה חזקה – פתיחה או סגירה מלאה. מתג 1 נועל את החלונות האחוריים. אחרי כיבוי – אפשר להפעיל חלונות עוד דקה.</p><p>אם החלון הפסיק לעלות לבד: מרימים עד הסוף ומחזיקים 2–3 שניות, מורידים עד הסוף ומחזיקים 2–3 שניות – וזה מתאפס.</p><span class="wink">אפשר גם להגיד "Hi Deepal, open window 50%". הרכב מבין אחוזים. שווה לנסות על הילדים.</span></article>
+   <article class="it" id="tailgate" data-k="תא מטען דלת אחורית חשמלית בגאז אחורי פתיחה סגירה גובה פתיחה נעילה"><figure class="pic"><img src="img/tailgate.jpg" alt="דלת תא המטען" loading="lazy"></figure><h3>דלת תא המטען החשמלית</h3><ul><li>פתיחה: הכפתור החיצוני, שתי לחיצות על כפתור המטען במפתח, או מהמסך (לחיצה מאחורי מודל הרכב).</li><li>סגירה: הכפתור הפנימי בדלת. <b>שתי לחיצות מהירות</b> = סוגרת ונועלת את כל הרכב.</li><li>גובה פתיחה מרבי: מעמידים בגובה הרצוי ומחזיקים את הכפתור הפנימי 3 שניות עד צפצוף.</li></ul><span class="wink">חניון עם תקרה נמוכה? הגבלת הגובה תחסוך שיחה לא נעימה עם הפחחות.</span></article>
+   <article class="it" id="child-lock" data-k="נעילת ילדים חשמלית ילד דלת אחורית נעילה"><h3>נעילת ילדים</h3><p>אין מתג בצד הדלת. מרכז הרכב ← <span class="en">Body</span> ← <span class="en">Seats, Doors and Windows</span> ← <span class="en">Left / Right Rear Lock</span>. כשהיא פעילה, הדלת נפתחת רק מבחוץ.</p></article>
+   <article class="it" id="app" data-k="אפליקציה טלפון שליטה מרחוק הפעלת מזגן מרחוק נעילה מרחוק קישור רכב תזמון טעינה"><h3>האפליקציה</h3><p>מורידים מה-App Store או Google Play, נרשמים עם המייל או הטלפון שנמסרו בקנייה, ולוחצים <span class="en">Bind Vehicle</span>. מה אפשר מרחוק: נעילה, חלונות, תא מטען, צפירה והבהוב, מיזוג וחימום/אוורור מושבים, תזמון טעינה, וחימום סוללה לפני יציאה.</p><p>במסך הרכב: <span class="en">Owner Profile</span> מציג קוד QR – סורקים מהאפליקציה והרכב טוען את ההגדרות שלך.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band ch" id="ch-cockpit" data-ch="תא הנהגת">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-screen"/></svg><div><h2>תא הנהגת</h2><p>מסך אחד גדול, שתי ידיות, ופחות כפתורים ממה שהתרגלת.</p></div></div>
+  <div class="grid">
+   <article class="it" id="status" data-k="מהירות לוח שעונים אין שעונים מד מהירות טווח הילוך נורות חיווי מסך עליון"><figure class="pic"><img src="img/status.jpg" alt="פס המידע בראש המסך" loading="lazy"></figure><h3>איפה המהירות?</h3><p>אין לוח שעונים מאחורי ההגה. בראש המסך הגדול יש פס מידע: נורות חיווי, הילוך, מד הספק, מהירות, ק״מ וטווח.</p></article>
+   <article class="it" id="hud" data-k="תצוגה עילית hud ar-hud שמשה מציאות רבודה חץ ניווט בהירות גובה"><figure class="pic"><img src="img/hud.jpg" alt="התצוגה העילית" loading="lazy"></figure><h3>התצוגה על השמשה (AR-HUD)</h3><p>בגרסת Max המהירות, הניווט והשיוט מוקרנים על השמשה – כולל חץ ניווט "על הכביש" וסימון של רכב או הולך רגל מלפנים. מכוונים ב: מרכז הרכב ← <span class="en">Display</span> ← <span class="en">HUD</span>. כפתור התפריט בהגה מחליף תצוגה: קלאסית, מינימליסטית או קרוסלה.</p><span class="wink">כמו טייסת קרב. בלי הטייסת.</span></article>
+   <article class="it" id="gear" data-k="הילוכים ידית הילוכים חניה P D R N נייטרל רוורס איך משלבים"><figure class="pic"><img src="img/gear.jpg" alt="ידית ההילוכים" loading="lazy"></figure><h3>ההילוכים – בידית מימין להגה</h3><ul><li><b>D</b> – ידית שתי פעימות למטה.</li><li><b>R</b> – בלם, ידית שתי פעימות למעלה.</li><li><b>N</b> – פעימה אחת והחזקה של שנייה.</li><li><b>P</b> – הכפתור בקצה הידית.</li></ul><p>הרכב עובר ל-P לבד כשמכבים, כשמחברים כבל טעינה, או כשהנהגת יוצאת.</p><span class="wink">בחירום בנסיעה: החזקה רציפה על כפתור P בולמת את הרכב. רק בחירום!</span></article>
+   <article class="it" id="wheel-adjust" data-k="כיוון הגה גובה הגה עומק הגה מחומם חימום הגה"><h3>ההגה</h3><p>דוחפים את הידית שמתחת לעמוד ההגה למטה, מכוונים גובה ועומק, ומחזירים לנעילה. רק בעמידה! חימום ההגה – במסך המיזוג ← <span class="en">Seat Comfort</span>.</p></article>
+   <article class="it" id="mirrors" data-k="מראות כיוון מראות צד מראה מתקפלות זיכרון מראה אחורית לכוון רוורס חימום מראות"><figure class="pic"><img src="img/mirror-screen.jpg" alt="כיוון מראות במסך" loading="lazy"></figure><h3>איך מכוונים מראות</h3><ol><li>במסך הבית (תצוגת בקרת הרכב) לוחצים על המראה במודל התלת־ממדי – <span class="en">Outside Rear View Mirror</span>.</li><li>בוחרים שמאל או ימין.</li><li>מכוונים עם הכפתורים בצד ימין של ההגה.</li></ol><p>זיכרון: מרכז הרכב ← <span class="en">Body</span> ← <span class="en">Seats, Doors, and Windows</span> ← <span class="en">Driver Seat Adjustment and Memory</span> ← <span class="en">Save</span>. שם גם קיפול אוטומטי בנעילה וירידת מראה ברוורס. חימום המראות נדלק יחד עם מפשיר השמשה האחורית.</p><span class="wink">אחרי שזיו נוהג – פשוט לשחזר את התנוחה השמורה, וכל העולם חוזר למקומו.</span></article>
+   <article class="it" id="hazard" data-k="וינקרים מהבהבים כפתור מצוקה אורות חירום תקרה איפה sos אורות קריאה"><figure class="pic"><img src="img/overhead.jpg" alt="לוח התקרה" loading="lazy"></figure><h3>הכפתור של הוינקרים</h3><p>כפתור המהבהבים נמצא בתקרה, בלוח של אורות הקריאה הקדמיים – לא בקונסולה. לידו כפתור <b>SOS</b> שמחייג לשירותי חירום. את אורות הקריאה מדליקים בנגיעה בעדשה.</p><span class="wink">בלחץ מחפשים למטה. התשובה, כרגיל, למעלה.</span></article>
+   <article class="it" id="wireless" data-k="טעינה אלחוטית טלפון מטען אלחוטי 50 וואט טלפון מתחמם"><figure class="pic"><img src="img/wireless.jpg" alt="משטח הטעינה האלחוטית" loading="lazy"></figure><h3>טעינה אלחוטית לטלפון</h3><p>עד <span class="n">50 וואט</span>, בתא השמאלי בקדמת משענת היד. מתחמם קצת – נורמלי; אם חם מדי, הטעינה עוצרת וממשיכה לבד. כיבוי: מרכז הרכב ← <span class="en">Body</span> ← <span class="en">Other Components</span> ← <span class="en">Wireless Charging</span>.</p><p>לא להניח שם כרטיס אשראי – השבב עלול להינזק.</p></article>
+   <article class="it" id="phone" data-k="קארפליי אנדרואיד אוטו אייפון טלפון בלוטות usb carplay ספוטיפיי שקע"><h3>טלפון, מוזיקה ושקעים</h3><p>חיבור טלפון: מרכז הרכב ← <span class="en">Connect</span>. ספוטיפיי מובנה במרכז היישומים. שקע USB-A קדמי מתחת למשענת היד; מאחור – USB-C ו-USB-A מתחת לפתחי המיזוג.</p></article>
+   <article class="it" id="no-glovebox" data-k="תא כפפות אין איפה לשים אחסון משענת יד תא בין המושבים"><h3>איפה תא הכפפות?</h3><p>אין. באמת. מושכים למעלה את משענת היד – מתחתיה תא אחסון. רישיון רכב וביטוח – שם.</p><span class="wink">זו הסיבה הרשמית שהספר הזה הוא דף אינטרנט.</span></article>
+   <article class="it" id="ota" data-k="עדכון תוכנה ota עדכונים גרסה שדרוג"><h3>עדכוני תוכנה</h3><p>מרכז הרכב ← <span class="en">System</span> ← <span class="en">System Upgrade</span>. אפשר לתזמן לשעה נוחה. בזמן העדכון הרכב חונה ב-P, לא בטעינה, ואי אפשר לנסוע.</p></article>
+  </div>
+ </div>
+</section>
+
+<style>
+.menus{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;align-items:start;margin-bottom:20px}
+.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px}
+.shot img{width:100%;display:block;border-radius:12px}
+.scr-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+.scr-k li{display:flex;gap:8px;align-items:baseline}.scr-k i{flex:none;font-style:normal;font-weight:700;color:#fff;background:var(--gr);border-radius:999px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;color:#4a3328}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--gr);color:#fff;border-color:var(--gr)}
+.tabs button:focus-visible{outline:3px solid var(--acc)}
+.mgrid .it{display:none}.mgrid.all .it,.mgrid .it.on{display:block}
+.path{font-size:14px;color:var(--mut);margin-bottom:8px}
+.it dl{margin:0}.it dt{font-weight:700;margin-top:8px}.it dd{margin:0;color:#3d4653}
+@media(max-width:820px){.menus{grid-template-columns:1fr}}
+@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.tabs button{flex:none}.scr-k{grid-template-columns:1fr}}
+</style>
+<section class="band ch alt" id="ch-menus" data-ch="תפריטי המסך">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-menu"/></svg><div><h2>כל תפריטי המסך</h2><p>המפה המלאה, לפי ספר הרכב: מה יש בכל תפריט ואיך מגיעים אליו.</p></div></div>
+  <div class="menus">
+   <div>
+    <figure class="shot"><img src="img/home-screen.jpg" alt="מסך הבית של הרכב" loading="lazy"></figure>
+    <ul class="scr-k">
+     <li><i>1</i>בית – חזרה למסך הבית מכל מקום</li>
+     <li><i>2</i>מרכז היישומים – 360, מצבי סצנה, ספוטיפיי</li>
+     <li><i>3</i>מרכז הרכב – כל ההגדרות</li>
+     <li><i>4</i>כרטיסים: נסיעה, מפה, מוזיקה. החלקה מחליפה, לחיצה ארוכה עורכת</li>
+     <li><i>5</i>סרגל תחתון: מיזוג, טמפרטורה, חימום מושבים, מפשירים</li>
+     <li><i>6</i>קבועים: ווליום ומצלמות 360</li>
+     <li><i>7</i>שורת מצב: פרופיל, רשת, הקלטת מצלמת דרך, שעון</li>
+     <li><i>8</i>החלקה מלמעלה למטה: בהירות, ווליום, החלפת מסך הבית</li>
+     <li><i>9</i>מהירות ונורות חיווי</li>
+    </ul>
+   </div>
+   <div>
+    <div class="note"><b>המפתח לכל התפריטים:</b> כמעט כל הגדרה נמצאת ב<b>מרכז הרכב</b> <span class="en">Vehicle Center</span> (סמל 3 בסרגל התחתון). בתוכו עשרה תפריטים: נהיגה, נהיגה חכמה, מרכב, תאורה, אנרגיה, צליל, תצוגה, קישוריות, קול, ובטיחות ותחזוקה. השמות כאן באנגלית – כך הם מופיעים במסך.</div>
+    <div class="it" id="voice" style="margin-top:14px" data-k="עוזר קולי פקודות קוליות היי דיפאל היי דיפל voice דיבור לדבר עם הרכב מיקרופון"><h3>לדבר עם הרכב</h3><p>אומרים <span class="en">Hi, Deepal</span> (או לוחצים על כפתור המיקרופון בהגה) ומבקשים: <span class="en">Turn on Air Condition</span>, <span class="en">Navigate to Home</span>, <span class="en">Call…</span>, <span class="en">Play music</span>. גם המסך מסתובב לנהגת או לנוסע בפקודה קולית.</p><span class="wink">סוף סוף מישהו ברכב שעושה מה שאומרים לו בפעם הראשונה.</span></div>
+    <div class="it" id="screen-rotate" style="margin-top:14px" data-k="סיבוב מסך מסך מסתובב לכוון מסך לנהג מרכז מסך"><h3>המסך מסתובב</h3><p>מרכז הרכב ← <span class="en">Display</span> ← <span class="en">Central Control Screen Rotation</span> – מסובבים לכיוון הנהגת או הנוסע. <span class="en">Center</span> מחזיר לאמצע.</p></div>
+   </div>
+  </div>
+
+  <div class="tabs" role="tablist" id="mtabs">
+   <button role="tab" aria-selected="true" data-t="all">הכול</button>
+   <button role="tab" aria-selected="false" data-t="drive">נהיגה</button>
+   <button role="tab" aria-selected="false" data-t="body">מרכב ותאורה</button>
+   <button role="tab" aria-selected="false" data-t="energy">אנרגיה וצליל</button>
+   <button role="tab" aria-selected="false" data-t="safe">בטיחות ותחזוקה</button>
+   <button role="tab" aria-selected="false" data-t="app">אפליקציות ומצבים</button>
+   <button role="tab" aria-selected="false" data-t="wheel">הגה</button>
+  </div>
+  <div class="grid mgrid all" id="mgrid">
+   <article class="it" data-t="drive" id="m-driving" data-k="נהיגה driving מצב נהיגה אקו נוחות ספורט מותאם אישית אקסקלוסיבי ירידה בהר עייפות esc עצירה רכה"><h3>נהיגה</h3><div class="path">מרכז הרכב ← <span class="en">Driving</span></div><dl><dt>מצבי נהיגה</dt><dd>חסכוני, נוחות, ספורט, מותאם אישית, ו"אקסקלוסיבי" – שהענן מחשב לפי סגנון הנהיגה שלך.</dd><dt><span class="en">Hill Descent</span></dt><dd>בקרת ירידה בהר תלול. כבויה כברירת מחדל.</dd><dt><span class="en">Comfort Parking</span></dt><dd>עצירה רכה בלי "טלטלה" בסוף הבלימה.</dd><dt><span class="en">Fatigue Reminder</span></dt><dd>התרעת עייפות – הפעלה וכיבוי.</dd><dt>כיבוי בקרת יציבות</dt><dd>קיים. אל תגעי.</dd></dl></article>
+   <article class="it" data-t="drive" id="m-smart" data-k="נהיגה חכמה intelligent driving iacc שיוט אדפטיבי שמירת נתיב בלימה אוטונומית התראות מהירות להשתיק סטייה מנתיב רטט צליל הגבלת מהירות"><h3>נהיגה חכמה</h3><div class="path">מרכז הרכב ← <span class="en">Intelligent Driving</span></div><dl><dt><span class="en">Driving Assistance</span></dt><dd>הפעלת IACC (שיוט עם היגוי) דרך <span class="en">Intelligent Driving Preferences</span>; מצב סיוע לסטייה מנתיב ואופן ההתרעה (צליל או רטט).</dd><dt><span class="en">Safety Assistance</span></dt><dd>התרעת התנגשות, בלימה אוטונומית, שמירת נתיב בחירום, התרעות מאחור.</dd><dt><span class="en">Intelligent Speed Limit</span></dt><dd>התרעות מהירות לפי תמרורים.</dd></dl><span class="wink">טיפ זהב: רטט במקום צליל בסטייה מנתיב = הרבה פחות צפצופים.</span></article>
+   <article class="it" data-t="body" id="m-body" data-k="מרכב body מושבים דלתות חלונות נעילת ילדים מראות זיכרון מושב כניסה נוחה טעינה אלחוטית גובה דלת מטען"><h3>מרכב</h3><div class="path">מרכז הרכב ← <span class="en">Body</span></div><dl><dt><span class="en">Seats, Doors and Windows</span></dt><dd>כיוון וזיכרון מושבים ומראות, כניסה ויציאה נוחה (המושב זז אחורה), נעילת ילדים, נעילה אוטומטית בנסיעה, נעילה כשמתרחקים, גובה פתיחת דלת המטען, ירידת מראות ברוורס וקיפול אוטומטי.</dd><dt><span class="en">Other Components</span></dt><dd>טעינה אלחוטית לטלפון.</dd></dl></article>
+   <article class="it" data-t="body" id="m-lights" data-k="תאורה פנסים אורות גובה אלומה אור גבוה אוטומטי lights headlights high beam assist"><h3>תאורה</h3><div class="path">מרכז הרכב ← <span class="en">Lights</span> ← <span class="en">Headlights</span></div><dl><dt>פנסים</dt><dd>ברירת המחדל: אוטומטי – ותשאירי כך.</dd><dt>גובה אלומה</dt><dd>מורידים כשהרכב עמוס מאחור.</dd><dt><span class="en">High Beam Assist</span></dt><dd>אור גבוה אוטומטי מעל 30 קמ״ש בחושך, כשהפנסים על AUTO.</dd></dl></article>
+   <article class="it" data-t="energy" id="m-energy" data-k="אנרגיה energy טעינה הגבלת זרם שחרור כבל אוטומטי v2l פריקה חיצונית תזמון טעינה"><figure class="pic"><img src="img/energy-screen.jpg" alt="מסך האנרגיה" loading="lazy"></figure><h3>אנרגיה וטעינה</h3><div class="path">מרכז הרכב ← <span class="en">Energy</span></div><dl><dt><span class="en">Charging</span></dt><dd><span class="en">Automatic Unlock of Slow Charging Port</span> – כבל הטעינה הביתי משתחרר לבד כשהסוללה מלאה.</dd><dt><span class="en">More</span> ← <span class="en">Charging Current Limit</span></dt><dd>הגבלת זרם בטעינה ביתית, אם החשמל בבית "קופץ".</dd><dt><span class="en">Charge and Discharge</span> ← <span class="en">External Discharge</span></dt><dd>הפעלת V2L – הרכב כשקע חשמל.</dd></dl></article>
+   <article class="it" data-t="energy" id="m-sound" data-k="צליל sound ווליום צליל הולכי רגל צליל חיצוני בנסיעה איטית תצוגה display בהירות"><h3>צליל ותצוגה</h3><div class="path">מרכז הרכב ← <span class="en">Sound</span> / <span class="en">Display</span></div><dl><dt><span class="en">External low-speed prompt tone</span></dt><dd>בחירת הצליל החיצוני שהרכב משמיע בנסיעה איטית – יש כמה, חלקם פחות מעצבנים.</dd><dt>תצוגה</dt><dd>HUD, סיבוב מסך וכיול. בהירות מהירה – בהחלקה מלמעלה.</dd></dl></article>
+   <article class="it" data-t="safe" id="m-safety" data-k="בטיחות ותחזוקה safety maintenance כרית אוויר נוסע בלם יד מצב גרירה מגבים החלפת מגבים כיבוי רכב זיהוי ילד ecall"><h3>בטיחות ותחזוקה</h3><div class="path">מרכז הרכב ← <span class="en">Safety Maintenance</span></div><dl><dt><span class="en">Life Detection</span></dt><dd>זיהוי ילד שנשכח ברכב נעול.</dd><dt><span class="en">Passenger Airbag</span></dt><dd>מנטרלים רק לכיסא תינוק הפוך מקדימה.</dd><dt><span class="en">Wiper Service Mode</span></dt><dd>מזיז את המגבים למצב החלפה.</dd><dt><span class="en">Towing Mode</span></dt><dd>מעביר ל-N ומשחרר בלם יד – לפני עלייה על משאית גרר.</dd><dt>עוד</dt><dd>כיבוי בלחיצה אחת, בלם יד חשמלי, ושיחת חירום ECALL.</dd></dl></article>
+   <article class="it" data-t="app" id="m-scenes" data-k="מצבים מצב קמפינג שטיפה מנוחה חיית מחמד כלב scene mode מצב שינה לישון ברכב"><h3>מצבי סצנה</h3><div class="path">מרכז היישומים ← <span class="en">Scene Mode</span></div><dl><dt>מנוחה</dt><dd>הרכב ננעל, החלונות עולים, המושב נשכב, מוזיקה מרגיעה ושעון מעורר. יש תת־מצבים כמו <span class="en">Quiet Dream Valley</span> ו-<span class="en">Forest Oxygen Bar</span>.</dd><dt><span class="en">Car Wash Mode</span></dt><dd>חלונות נסגרים, מגבים וצפצופי חיישנים כבים. מתבטל מעל 10 קמ״ש.</dd><dt><span class="en">Pet Mode</span></dt><dd>מיזוג קבוע לכלב, והמסך מציג לעוברים ושבים שהכול בסדר.</dd><dt><span class="en">Camping Mode</span></dt><dd>לשינה ברכב: הרכב לא נכבה כל עוד יש מעל 20%. יוצאים בשתי לחיצות על הבלם.</dd></dl><span class="wink">מצב מנוחה: הסיבה החוקית להגיע חצי שעה מוקדם לאיסוף מהחוג.</span></article>
+   <article class="it" data-t="app" id="m-apps" data-k="מרכז אפליקציות מופע אורות ביצי פסחא easter egg ספוטיפיי 360 מצלמת דרך dvr"><h3>מרכז היישומים</h3><div class="path">סרגל תחתון ← <span class="en">App Center</span></div><dl><dt><span class="en">360 Panorama</span></dt><dd>מבט על הרכב מלמעלה, גם בלי רוורס.</dd><dt>מצלמת הדרך (DVR)</dt><dd>הקלטה רציפה והקלטות חירום.</dd><dt><span class="en">Easter Egg Box</span></dt><dd>מופע אורות ומוזיקה – הרכב "רוקד" עם הפנסים. ב-P בלבד.</dd><dt><span class="en">Spotify</span></dt><dd>מובנה, עם החשבון שלך.</dd></dl><span class="wink">מופע האורות: הדרך הכי מהירה להפוך לכוכבת של החניון.</span></article>
+   <article class="it" data-t="wheel" id="m-wheel" data-k="כפתורים בהגה כפתורי הגה קיצור כפתור מותאם שיוט ווליום שירים עוזר קולי מקש תפריט מצב נהיגה"><h3>הכפתורים על ההגה</h3><dl><dt>צד שמאל</dt><dd>שיוט: חידוש/הגברה, קביעה/הפחתה, מרווח מהרכב שמלפנים, ומתג מצב נהיגה.</dd><dt>צד ימין</dt><dd>ווליום והשתקה, שיר קודם/ניתוק, שיר הבא/מענה. בכיוון מראות – אותם ארבעה כפתורים מזיזים את המראה.</dd><dt>שני כפתורים מותאמים אישית</dt><dd>בוחרים בעצמך מה הם עושים.</dd><dt>כפתור תפריט</dt><dd>מחליף תצוגת HUD, או חוזר למסך הבית.</dd></dl><span class="wink">שני כפתורים שעושים בדיוק מה שאת רוצה. אולי כדאי שגם לזיו יהיו כאלה.</span></article>
+   <article class="it" data-t="wheel" id="m-first" data-k="מה להגדיר ביום הראשון הגדרות מומלצות רשימה התחלה"><h3>ההגדרות של היום הראשון</h3><ol><li>תנוחת מושב ומראות – ושמירה.</li><li>הדלקת הקלטה רציפה במצלמת הדרך.</li><li>חיבור טלפון ו-Owner Profile.</li><li>סטייה מנתיב: רטט במקום צליל.</li><li>שני הכפתורים המותאמים בהגה.</li><li>שחרור אוטומטי של כבל הטעינה.</li><li>האפליקציה בטלפון.</li></ol></article>
+  </div>
+ </div>
+</section>
+
+<section class="band ch" id="ch-drive" data-ch="נהיגה">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-wheel"/></svg><div><h2>נהיגה</h2><p>מה הרכב עושה כשלוחצים על הדוושה – ולמה הוא לפעמים מדבר אלייך.</p></div></div>
+  <div class="grid">
+   <article class="it" id="modes" data-k="מצבי נהיגה אקו ספורט חיסכון נוחות קסטום מותאם אישית אקסקלוסיבי"><h3>מצבי נהיגה</h3><ul><li><b>חסכוני</b> – האצה רכה, האטה חזקה כשמרימים רגל.</li><li><b>נוחות</b> – האטה עדינה, נסיעה רכה.</li><li><b>ספורט</b> – האצה חזקה, הגה כבד יותר, בלם חד.</li><li><b>אקסקלוסיבי</b> – הענן לומד את הסגנון שלך ובונה מצב משלך.</li><li><b>מותאם אישית</b> – בוחרים לבד.</li></ul><p>החלפה מהירה: הכפתור בצד שמאל של ההגה.</p><span class="wink">ספורט ברכב משפחתי זה כמו עקבים בסופר: לא חייבים, אבל למה לא.</span></article>
+   <article class="it" id="regen" data-k="רגנרציה בלימה רגנרטיבית האטה טעינה בנסיעה אורות בלם"><h3>בלימה שטוענת</h3><p>כשמרימים רגל, המנוע מאט ומחזיר אנרגיה לסוללה – הכי חזק במצב חסכוני. כשהסוללה כמעט מלאה, ההאטה נחלשת זמנית. בהאטה חזקה אורות הבלם נדלקים לבד, כדי שמי שמאחור יידע.</p></article>
+   <article class="it" id="acc" data-k="בקרת שיוט אדפטיבית קרוז קונטרול acc iacc שיוט פקקים עצור וסע איך מפעילים שיוט"><figure class="pic"><img src="img/cruise-lever.jpg" alt="הפעלת שיוט בידית ההילוכים" loading="lazy"></figure><h3>שיוט אדפטיבי (ACC / IACC)</h3><ul><li><b>הפעלה:</b> ידית ההילוכים פעימה אחת למטה (ב-D).</li><li><b>ביטול:</b> ידית למעלה, או בלם.</li><li><b>מהירות:</b> כפתורי השיוט בהגה – לחיצה קצרה ±5, ארוכה ±1.</li><li><b>מרחק:</b> כפתור המרווח בהגה.</li></ul><p>ACC עובד 20–150 קמ״ש. IACC מוסיף היגוי במרכז הנתיב, 0–130 קמ״ש (מפעילים פעם אחת בתפריט נהיגה חכמה). אחרי ביטול – פעמיים למטה כדי לחזור.</p><span class="wink">מושלם לאיילון בשמונה בבוקר. הידיים נשארות על ההגה – זו עזרה, לא נהג.</span></article>
+   <article class="it" id="autohold" data-k="auto hold בלם יד חשמלי עצירה ברמזור עלייה הרכב לא זז epb החזקה אוטומטית"><h3>AUTO HOLD ובלם יד</h3><p>עם AUTO HOLD, אחרי עצירה מלאה (לוחצים חזק על הבלם) הרכב נשאר במקום גם כשמרימים רגל – מעולה לרמזורים ולעליות. לחיצה על הגז משחררת. אחרי 3 דקות הוא עובר לבלם היד.</p><p>בלם היד משתחרר לבד כשחוגרים, סוגרים דלת, ב-D ולוחצים בעדינות על הגז.</p></article>
+   <article class="it" id="ped-sound" data-k="צפצוף רעש מוזר צליל בנסיעה איטית הולכי רגל זמזום מציק"><h3>"מה הרעש הזה?"</h3><p>בנסיעה איטית הרכב משמיע צליל חיצוני כדי שהולכי רגל ישמעו אותו. אפשר לבחור צליל אחר: מרכז הרכב ← <span class="en">Sound</span> ← <span class="en">External low-speed prompt tone</span>.</p></article>
+   <article class="it" id="rwd" data-k="הנעה אחורית גשם החלקה כביש רטוב שלוליות הצפה מים"><h3>גשם, שלוליות ורגל עדינה</h3><p>272 כ״ס על הגלגלים האחוריים – בגשם הראשון לוחצים בהדרגה. שלולית עמוקה? בקצב הליכה, בלי לבלום באמצע, ואחרי זה כמה לחיצות על הבלם כדי לייבש אותו.</p></article>
+  </div>
+ </div>
+</section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:16px}
+.calc h3{font-size:24px}
+.calc label{display:block;font-size:15px;color:var(--mut);margin-top:12px}
+.calc input,.calc select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;margin-top:4px}
+.calc input[type=range]{padding:0;accent-color:var(--acc);background:none;border:0}
+.calc input:focus-visible,.calc select:focus-visible{outline:3px solid var(--acc)}
+.out{background:var(--soft);border-radius:18px;padding:18px}
+.big{font-family:Rubik;font-weight:800;font-size:clamp(40px,6vw,58px);color:var(--acc-ink);line-height:1}
+.out .row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #f3d2c4;padding:9px 0;font-size:16px}
+.out .row span:last-child{font-weight:700;white-space:nowrap}
+.bat{height:26px;border-radius:8px;background:#fff;border:2px solid #d9b6a7;position:relative;margin:14px 0 4px;overflow:hidden}
+.bat i{position:absolute;inset-block:0;background:#59d38f}.bat b{position:absolute;inset-block:0;background:#c9d0d9}
+.small{font-size:14px;color:var(--mut);margin-top:8px}
+@media(max-width:700px){.calc{grid-template-columns:1fr}}
+</style>
+<section class="band ch alt" id="ch-charge" data-ch="טעינה וסוללה">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-plug"/></svg><div><h2>טעינה וסוללה</h2><p>הרכב לא שותה דלק, הוא שותה חשמל – ובזול.</p></div></div>
+  <div class="it calc" id="calc" data-k="מחשבון עלות טעינה כמה עולה מחיר חשמל זמן טעינה כמה זמן לוקח תעריף שקל">
+   <div>
+    <h3>כמה עולה וכמה זמן לוקח?</h3>
+    <div style="color:var(--mut)">מחשבון לפי סוללה של 68.8 קוט״ש.</div>
+    <label for="from">מ־<span id="fromV" class="n">20%</span> עד <span id="toV" class="n">80%</span></label>
+    <input id="from" type="range" min="0" max="95" value="20" aria-label="אחוז התחלה">
+    <input id="to" type="range" min="5" max="100" value="80" aria-label="אחוז סיום">
+    <label for="ch">איפה טוענים?</label>
+    <select id="ch"><option value="7.4">עמדה ביתית חד־פאזית (7.4 קילוואט)</option><option value="11" selected>עמדה ביתית תלת־פאזית (11 קילוואט)</option><option value="dc">טעינה מהירה ציבורית (DC)</option></select>
+    <label for="pr">מחיר לקוט״ש (₪)</label>
+    <input id="pr" type="number" step="0.01" min="0" value="0.64" inputmode="decimal">
+    <div class="small">המחיר ההתחלתי הוא הערכה לתעריף ביתי. החליפי למחיר מהחשבון שלך או של רשת הטעינה.</div>
+   </div>
+   <div class="out" aria-live="polite">
+    <div style="color:var(--mut)">עלות משוערת</div>
+    <div class="big" id="cost">₪29</div>
+    <div class="bat"><i id="bi"></i><b id="bb"></b></div>
+    <div class="row"><span>אנרגיה שנכנסת</span><span id="kwh">41.3 קוט״ש</span></div>
+    <div class="row"><span>זמן משוער</span><span id="time">כ־4 שעות</span></div>
+    <div class="row"><span>טווח שמתווסף</span><span id="km">כ־227 ק״מ</span></div>
+    <div class="small" id="joke"></div>
+   </div>
+  </div>
+  <div class="grid">
+   <article class="it" id="home-charge" data-k="טעינה ביתית בבית עמדה וולבוקס שקע ביתי 11 קילוואט לילה AC כבל סבתא איפה שקע הטעינה"><figure class="pic"><img src="img/port-ac.jpg" alt="שקע הטעינה" loading="lazy"></figure><h3>שקע הטעינה וטעינה בבית</h3><p>שקע הטעינה <b>בצד ימין מאחור</b>. פותחים את הרכב, לוחצים על הדלתית, מורידים את כיסוי האבק ומחברים. הרכב חייב להיות ב-P.</p><p>עד <span class="n">11 קילוואט</span>: בעמדה תלת־פאזית בערך 6–7 שעות מריק למלא. "כבל סבתא" לשקע ביתי – רק לשקע מוארק של 16 אמפר לפחות.</p><span class="wink">הדבר היחיד בבית שמתמלא בלילה ולא מתרוקן עד הבוקר.</span></article>
+   <article class="it" id="fast-charge" data-k="טעינה מהירה DC עמדה ציבורית 200 קילוואט כמה זמן 15 דקות דרך ארוכה"><figure class="pic"><img src="img/port-dc.jpg" alt="שקע טעינה מהירה" loading="lazy"></figure><h3>טעינה מהירה (DC)</h3><p>שיא של <span class="n">200 קילוואט</span>; לפי היצרן 30%→80% בכ-15 דקות. מפעילים לפי הוראות העמדה, ומסיימים בעמדה לפני ששולפים. כשהסוללה חמה או קרה מדי, הטעינה איטית יותר – כדי לשמור עליה.</p></article>
+   <article class="it" id="charge-port" data-k="דלתית טעינה פתח טעינה כבל תקוע לא משתחרר שחרור כבל שחרור חירום"><h3>הכבל לא משתחרר?</h3><p>בטעינה ביתית: פותחים את הרכב עם המפתח והכבל משתחרר. כדאי להפעיל שחרור אוטומטי בסיום הטעינה (מרכז הרכב ← <span class="en">Energy</span> ← <span class="en">Charging</span>). בעמדה ציבורית – קודם עוצרים את הטעינה בעמדה.</p><p>אם עדיין תקוע, בספר הרכב יש שחרור חירום ידני – שווה להתקשר למוקד לפני שמושכים.</p></article>
+   <article class="it" id="lfp" data-k="סוללה LFP ליתיום ברזל פוספט 100 אחוז כמה לטעון בריאות סוללה טעינה מלאה פעם בשבוע אחסון"><h3>לטעון ל-100%? פעם בשבוע</h3><p>ספר הרכב ממליץ: בשימוש יומיומי – <b>טעינה מלאה לפחות פעם בשבוע</b>. ברכב שעומד הרבה זמן – לשמור מעל 40%, ולא להשאיר מתחת ל-20% יותר משבוע.</p></article>
+   <article class="it" id="range" data-k="טווח כמה קילומטר ק״מ wltp טווח אמיתי סוללה נגמרת צריכה"><h3>טווח: ההבטחה והמציאות</h3><p>WLTP: <span class="n">485 ק״מ</span>, צריכה של 15.9 קוט״ש ל-100 ק״מ. במבחני דרכים בארץ יצא בערך <span class="n">370–400 ק״מ</span>. כביש מהיר ומזגן על מלא – פחות; עיר – יותר.</p><span class="wink">כמו הפרופיל באפליקציית היכרויות לעומת הדייט. שניהם בסדר, פשוט מתכננים לפי השני.</span></article>
+   <article class="it" id="v2l" data-k="v2l חשמל מהרכב קומקום שקע מוציא חשמל קמפינג מתאם חוף פיקניק פריקה"><h3>הרכב כשקע: V2L</h3><ol><li>חונים במקום מאוורר, הרכב דלוק וב-P.</li><li>מחברים את מתאם הפריקה לשקע הטעינה הביתית.</li><li>מרכז הרכב ← <span class="en">Energy</span> ← <span class="en">Charge and Discharge</span> ← <span class="en">External Discharge</span>.</li><li>מדליקים את המתג שעל המפצל.</li></ol><p>220 וולט, עד 6 קילוואט. נעצר לבד כשהסוללה נמוכה.</p><span class="wink">רכב שמכין קפה. סוף סוף מישהו בבית שמבין אותך.</span></article>
+   <article class="it" id="lightring" data-k="טבעת אור אורות קדמיים טעינה צבע ירוק צהוב מקטעים אחוזים"><h3>טבעת האור מספרת כמה נטען</h3><p>בפתיחה ונעילה – הבהוב צהוב לקבלת פנים. כבל מחובר ועוד לא טוען – שלושה מקטעים צהובים. בטעינה – המקטעים נדלקים בירוק לפי רמת הסוללה.</p></article>
+   <article class="it" id="pulse" data-k="חימום סוללה חורף קור חימום בפעימות טווח בחורף"><h3>חימום סוללה בקור</h3><p>כשהסוללה קרה מאוד, הרכב מציע "חימום בפעימות" כדי לשפר ביצועים – רק בחניה. אפשר גם לתזמן חימום לפני יציאה דרך האפליקציה. רלוונטי בעיקר לירושלים ולגולן בחורף.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band ch" id="ch-safety" data-ch="בטיחות">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-shield"/></svg><div><h2>בטיחות ועזרי נהיגה</h2><p>חמישה כוכבים ביורו NCAP ורמת אבזור בטיחותי 8 – הגבוהה ביותר בישראל.</p></div></div>
+  <div class="grid">
+   <article class="it" id="adas-list" data-k="עזרי נהיגה מערכות בטיחות בלימה אוטונומית שמירת נתיב שטח מת זיהוי תמרורים"><h3>מה הרכב עושה בשבילך</h3><ul><li>התרעת התנגשות ובלימה אוטונומית.</li><li>התרעה ותיקון בסטייה מנתיב, ושמירת נתיב בחירום.</li><li>סיוע במעבר נתיב ושטחים מתים.</li><li>בלימה בזיהוי תנועה חוצה מאחור.</li><li>זיהוי תמרורים והגבלת מהירות.</li><li>זיהוי עייפות.</li></ul></article>
+   <article class="it" id="beeps" data-k="צפצופים התראות מציק להשתיק לכבות התראות ביפים רעש"><h3>למה הוא מצפצף כל הזמן, ואיך להשתיק?</h3><p>רוב ההתרעות מנוהלות במרכז הרכב ← <span class="en">Intelligent Driving</span>. סטייה מנתיב: לבחור רטט. התרעת עייפות: <span class="en">Driving</span> ← <span class="en">Fatigue Reminder</span>. חלק מההגדרות חוזרות לברירת המחדל בכל התנעה – זו דרישת תקינה.</p><span class="wink">הרכב לא כועס. הוא פשוט דואג. קצת כמו אמא.</span></article>
+   <article class="it" id="child-detect" data-k="זיהוי ילד ברכב תינוק נשכח שכחת ילדים התראה life detection"><h3>מניעת שכחת ילדים</h3><p>אחרי כיבוי ונעילה, הרכב מזהה ילד (עד גיל 6 בערך) שנשאר בפנים ומתריע. מרכז הרכב ← <span class="en">Safety Maintenance</span> ← <span class="en">Life Detection</span>. אם מבוגר נח ברכב – לכבות מראש. היא נדלקת מחדש בכל התנעה.</p></article>
+   <article class="it" id="isofix" data-k="איזופיקס כיסא בטיחות כסא תינוק בוסטר ילדים"><h3>כיסאות בטיחות</h3><p>ילד מתחת לגיל 12 או נמוך מ-150 ס״מ – במושב בטיחות. ISOFIX במושבים האחוריים. אסור להתקין כיסא במושב הנהגת, ולא מומלץ מקדימה; אם חייבים כיסא הפוך מקדימה – לנטרל את כרית הנוסע.</p></article>
+   <article class="it" id="dvr" data-k="מצלמת דרך דשקאם הקלטה תאונה תיעוד dvr הקלטת חירום"><h3>מצלמת הדרך</h3><p>מקליטה מקדימה, מאחור ומהצדדים – אבל ההקלטה הרציפה <b>כבויה כברירת מחדל</b>. נכנסים לאפליקציית מצלמת הרכב ומאשרים. בבלימת חירום או התנגשות נשמרות לבד 15 שניות לפני ואחרי, בקובץ שלא נמחק.</p></article>
+   <article class="it" id="airbags" data-k="כריות אוויר יורו אנקאפ ecall שיחת חירום"><h3>כריות אוויר ו-ECALL</h3><p>7 כריות אוויר. בתאונה קשה ECALL מתקשר לבד למד״א או למשטרה ושולח מיקום. אפשר להפעיל גם ידנית מכפתור SOS בתקרה.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band ch alt" id="ch-park" data-ch="חניה ומצלמות">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-cam"/></svg><div><h2>חניה ומצלמות</h2><p>4.6 מטר של רכב, והרבה עיניים שעוזרות להכניס אותו לחניה בקניון.</p></div></div>
+  <div class="grid">
+   <article class="it" id="cam360" data-k="מצלמות 360 פנורמה שלדה שקופה מצלמה חניה רוורס מדרכה"><figure class="pic"><img src="img/cam360.jpg" alt="מצלמות 360" loading="lazy"></figure><h3>מצלמות 360</h3><p>ארבע מצלמות יוצרות תמונה מלמעלה. מפעילים: כפתור 360 בהגה, מרכז היישומים ← <span class="en">360 Panorama</span>, או "turn on panoramic image". נדלק לבד ברוורס, וגם עם איתות מתחת ל-15 קמ״ש. לחיצה על הגלגלים במודל מחליפה לתצוגת גלגל – מושלם לשפת מדרכה.</p></article>
+   <article class="it" id="sensors" data-k="חיישני חניה חיישנים צפצוף ברוורס מרחק מכשול"><figure class="pic"><img src="img/parking.jpg" alt="תצוגת חניה" loading="lazy"></figure><h3>חיישני חניה</h3><p>חיישנים בפגוש הקדמי והאחורי מציגים את המרחק במסך עם צפצוף. הם לא רואים לצדדים – שם המצלמות עוזרות.</p></article>
+   <article class="it" id="size" data-k="מידות אורך רוחב גובה חניה צרה כמה ארוך קוטר סיבוב"><figure class="pic"><img src="img/dimensions.jpg" alt="מידות הרכב" loading="lazy"></figure><h3>כמה הוא גדול?</h3><p>אורך 4,598 מ״מ, רוחב 1,900, גובה 1,600, בסיס גלגלים 2,880. קוטר סיבוב 11.5 מטר. גדול מבחוץ, ענק מבפנים, ולא מסתובב כמו מיני קופר.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band ch" id="ch-cargo" data-ch="מטען ושקעים">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-box"/></svg><div><h2>מטען ושקעים</h2><p>שני תאי מטען, אפס תאי כפפות. החיים הם עניין של סדרי עדיפויות.</p></div></div>
+  <div class="grid">
+   <article class="it" id="frunk" data-k="פרונק בגאז קדמי תא מטען קדמי מכסה קדמי איך פותחים ידית"><figure class="pic"><img src="img/frunk-release.jpg" alt="ידית שחרור הפרונק" loading="lazy"></figure><h3>הפרונק – איך פותחים</h3><p>מושכים <b>פעמיים</b> את הידית בצד <b>שמאל התחתון</b> של הדשבורד. המכסה נפתח חלקית – מרימים בעדינות. רק כשהרכב עומד עם בלם יד, והמגבים במקומם.</p><p>עד <span class="n">25 ק״ג</span>. מושלם לכבל הטעינה.</p><span class="wink">איפה המנוע? מאחור, מתחת לרצפה. כאן יש רק מקום לקניות.</span></article>
+   <article class="it" id="frunk-close" data-k="סגירת פרונק מכסה קדמי לא נסגר לסגור"><figure class="pic"><img src="img/frunk-close.jpg" alt="סגירת הפרונק" loading="lazy"></figure><h3>סוגרים את הפרונק</h3><p>מורידים, מניחים שתי ידיים על החצים (כ-10 ס״מ מאחורי הסמל) ולוחצים חזק. אחר כך מושכים קלות בקצה ליד הפנס לוודא שננעל.</p></article>
+   <article class="it" id="trunk" data-k="תא מטען אחורי בגאז נפח ליטר קיפול מושבים 40 60 ספסל אחורי"><h3>תא המטען וקיפול המושבים</h3><p>492 ליטר. קיפול 40:60: מושכים את הידית בתחתית כרית המושב ומרימים אותה קדימה, ואז מושכים את רצועת הגב ומקפלים. לפני כן – להוריד משענות ראש ולסובב את אבזמי החגורות לרצפה.</p></article>
+   <article class="it" id="socket" data-k="שקע 12 וולט שקע מצת מטען 120 וואט שקע בתא מטען"><figure class="pic"><img src="img/socket-12v.jpg" alt="שקע 12 וולט" loading="lazy"></figure><h3>שקע 12 וולט</h3><p>בתא המטען, עד 120 וואט – למקרר קטן או למשאבת אוויר. לא יותר, אחרת הנתיך נשרף.</p></article>
+   <article class="it" id="tools" data-k="כלים משולש אפוד ערכת תיקון צמיג וו גרירה ציוד חירום איפה המשולש"><figure class="pic"><img src="img/tools.jpg" alt="ארגז הכלים" loading="lazy"></figure><h3>ארגז הכלים</h3><p>מתחת לשטיח תא המטען: משולש אזהרה, ערכת תיקון צמיגים, וו גרירה ואפוד זוהר. <b>אין גלגל רזרבי.</b></p></article>
+   <article class="it" id="towbar" data-k="וו גרירה עגלה נגרר קרוואן משקל גרירה 1600"><h3>גרירת נגרר</h3><p>וו גרירה נשלף הוא אביזר אופציונלי. כושר גרירה: עד <span class="n">1,600 ק״ג</span>, ועד 75 ק״ג על כדור הוו. גרירה מורידה את הטווח משמעותית.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band ch alt" id="ch-comfort" data-ch="נוחות ומיזוג">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-seat"/></svg><div><h2>נוחות ומיזוג</h2><p>הפרק שבו מתווכחים על הטמפרטורה. בנימוס.</p></div></div>
+  <div class="grid">
+   <article class="it" id="ac" data-k="מזגן מיזוג קירור חימום טמפרטורה auto max קירור מקסימלי הפשרה"><figure class="pic"><img src="img/ac-screen.jpg" alt="מסך המיזוג" loading="lazy"></figure><h3>מיזוג</h3><ul><li><b>AUTO</b> – קובעים טמפרטורה והרכב מסדר את השאר.</li><li><b>MAX/AC</b> – קירור מקסימלי: מאוורר 8, טמפרטורה LO.</li><li>טווח: 18–32 מעלות, ועוד LO ו-HI.</li><li>מפשירים קדמי ואחורי, סחרור פנימי, וחימום שמשה קדמית.</li></ul><p>פתחי האוורור בדשבורד מכוונים ביד.</p></article>
+   <article class="it" id="summer-trick" data-k="קיץ חם רכב רותח אוורור בפתיחה חלונות יורדים לקרר את הרכב לפני כניסה"><h3>הטריק של אוגוסט</h3><p>בהגדרות המיזוג אפשר להפעיל "אוורור בפתיחה": לחיצה רגילה על כפתור הפתיחה במפתח מדליקה מאוורר חזק, ו<b>לחיצה ארוכה</b> גם מורידה את החלונות – כדי להוציא את האוויר הרותח לפני שנכנסים.</p><span class="wink">ההבדל בין "וואו איזה חום" ל"אהה, נעים". שווה זהב.</span></article>
+   <article class="it" id="seats" data-k="מושב חשמלי כיוון מושב תמיכה מותנית זיכרון תנוחה מושב נוסע משענת רגליים"><figure class="pic"><img src="img/seat-driver.jpg" alt="כפתורי המושב" loading="lazy"></figure><h3>המושבים</h3><p>מושב הנהגת חשמלי: גובה, קדימה/אחורה, זווית גב ותמיכה מותנית. מושב הנוסע חשמלי עם משענת רגליים. שמירת תנוחה בתפריט <span class="en">Seat Adjustment and Memory</span> – כולל תנוחות "המתנה" ו"מנוחה".</p></article>
+   <article class="it" id="heat-extra" data-k="הגה מחומם חימום מושבים אוורור מושבים קירור מושב"><h3>חימום ואוורור מושבים</h3><p>במסך המיזוג ← <span class="en">Seat Comfort</span>, או בכפתורי המושבים בסרגל התחתון: שלוש רמות וכיבוי. שם גם חימום ההגה. אפשר להפעיל גם מהאפליקציה לפני היציאה.</p><span class="wink">אם זיו אומר שקר לו – זה הכפתור של ההגה המחומם. לא המזגן שלך.</span></article>
+   <article class="it" id="roof" data-k="גג פנורמי זכוכית וילון גג סוכך שמש חם נפתח sunshade"><h3>וילון הגג</h3><p>במסך הבית לוחצים מעל מודל הרכב ← <span class="en">Sunshade</span>: פתיחה מלאה, סגירה מלאה או עצירה. אם הווילון "נתקע" – מחזיקים <span class="en">All Close</span> יותר מ-6 שניות לאיפוס.</p><span class="wink">כוכבים בלילה, צל בצהריים. כמו מלון, בלי צ׳ק־אאוט.</span></article>
+   <article class="it" id="rear-seat" data-k="מושב אחורי נוסעים מאחור מזגן אחורי משענת יד אחורית משענות ראש"><h3>מאחור</h3><p>פתחי מיזוג אחוריים עם ידית כיוון, משענת יד מתקפלת (רצועה למעלה), ושקעי USB. משענת הראש האמצעית קבועה, אבל אפשר להוריד אותה.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band ch" id="ch-care" data-ch="תחזוקה">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-wrench"/></svg><div><h2>תחזוקה ושירות</h2><p>אין שמן מנוע ואין מצתים. נשארו כמה דברים קטנים.</p></div></div>
+  <div class="grid">
+   <article class="it" id="tyres" data-k="צמיגים לחץ אוויר כמה אוויר פנצר psi בר kpa 42 2.9 גלגלים 20 tpms"><h3>לחץ אוויר: 2.9 בר (42 PSI)</h3><p>צמיגי Max: <span class="n">245/45 R20</span>. לפי ספר הרכב: <b>290 kPa – 2.9 בר – 42 PSI</b> בכל ארבעת הגלגלים. יש גם "לחץ נוחות" של 2.7 בר (39 PSI) לרכב לא עמוס.</p><p>מודדים כשהצמיגים קרים, ואחרי כיוון – מאפסים את ניטור הלחץ.</p></article>
+   <article class="it" id="service" data-k="טיפול תקופתי מתי טיפול מוסך שירות נוזל בלמים מסנן מזגן 20000 שנה"><h3>טיפול – כל 20,000 ק״מ או שנה</h3><ul><li>בדיקה כללית ומסנן מזגן – בכל טיפול.</li><li>נוזל בלמים – כל 4 שנים או 40,000 ק״מ.</li><li>שמן ממסרה – כל 3 שנים או 60,000 ק״מ.</li><li>נוזל קירור – כל 3 שנים או 80,000 ק״מ.</li></ul><p>המוקדם מביניהם. נסיעות קצרות רבות או דרכי עפר – טיפול מוקדם יותר.</p></article>
+   <article class="it" id="warranty" data-k="אחריות כמה שנים אחריות סוללה מוסך יבואן מכשירי תנועה מרכזי שירות"><h3>אחריות ומרכזי שירות</h3><p>6 שנים על הרכב, 8 שנים או 150,000 ק״מ על הסוללה. כדי לשמור על האחריות – טיפולים במועד ובמוסכים מורשים. מרכזי שירות: פתח תקווה, ראשון לציון, תל אביב, ירושלים, חיפה, קיבוץ אלונים, אשדוד, באר שבע ועקרון.</p></article>
+   <article class="it" id="wipers" data-k="מגבים להבים החלפת מגבים נוזל שמשות מגב אחורי ידית מגבים"><figure class="pic"><img src="img/wiper.jpg" alt="ידית המגבים" loading="lazy"></figure><h3>מגבים</h3><p>סיבוב קצה הידית: <span class="en">OFF / AUTO / LO / HI</span>. לחיצה על הכפתור בקצה – ניגוב אחד; לחיצה חזקה – התזה. המגב האחורי: המתג באמצע הידית. להחלפת להבים: <span class="en">Wiper Service Mode</span>.</p></article>
+   <article class="it" id="lights" data-k="ידית אורות איתות פנסים אור גבוה החלפת נתיב שלוש הבהובים"><figure class="pic"><img src="img/light-stalk.jpg" alt="ידית האורות" loading="lazy"></figure><h3>ידית האורות והאיתות</h3><p>פעימה אחת למעלה/למטה – איתות החלפת נתיב (3 הבהובים). עד הסוף – איתות רגיל. דחיפה קדימה – אור גבוה.</p></article>
+   <article class="it" id="wash" data-k="שטיפה מכונת שטיפה שטיפת רכב ניקוי לחץ מים ווקס"><h3>שטיפה</h3><p>לפני מכונה – מפעילים <span class="en">Car Wash Mode</span>. לא שוטפים בשמש קופחת, מכסה הטעינה סגור, ומכונת לחץ – לפחות 40 ס״מ מהרכב ובמים עד 60 מעלות. ווקס – פעמיים בשנה.</p><span class="wink">ובזה מסתיים קורס המכונאות. מזל טוב, את מוסמכת.</span></article>
+  </div>
+ </div>
+</section>
+
+<style>
+.sos{background:#fff1ec}.sos .chh>svg{background:#e5402f;color:#fff}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:14px}
+.phones a{display:block;background:#fff;border:2px solid #f3c4b5;border-radius:16px;padding:14px;text-align:center;color:#5a1406;text-decoration:none}
+.phones b{display:block;font-family:Rubik;font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1.05;color:#c4321f;direction:ltr;white-space:nowrap}
+.phones a.main{border-color:#e5402f;background:#fff8f5}
+</style>
+<section class="band ch sos" id="ch-sos" data-ch="חירום">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-sos"/></svg><div><h2>חירום</h2><p>הפרק שמקווים לא לקרוא אף פעם. אבל טוב שהוא כאן.</p></div></div>
+  <div class="phones it" id="phones" data-k="טלפונים מספרי חירום שירותי דרך מוקד גרר טלפון יבואן מוקד שירות וואטסאפ">
+   <a class="main" href="tel:1700701500"><b>1-700-701-500</b>מוקד חירום ושירותי דרך, 24/7</a>
+   <a href="tel:1700701900"><b>1-700-701-900</b>שירות לקוחות</a>
+   <a href="tel:101"><b>101</b>מד״א</a>
+   <a href="tel:100"><b>100</b>משטרה</a>
+   <a href="tel:102"><b>102</b>כיבוי והצלה</a>
+  </div>
+  <div class="grid">
+   <article class="it" id="accident" data-k="תאונה מה עושים תאונה קלה פרטים ביטוח צילום משולש אפוד"><h3>בתאונה</h3><ul><li>מהבהבים (בתקרה!) ואפוד זוהר לפני שיוצאים.</li><li>פצועים? 101 לפני כל דבר אחר. בתאונה קשה ECALL כבר מתקשר לבד.</li><li>משולש אזהרה – מתחת לשטיח תא המטען.</li><li>שמירת הקלטה במצלמת הדרך, צילום רכבים ורישיונות, החלפת פרטים.</li><li>להתקשר לזיו. סדר העדיפויות הזה סופי.</li></ul><p>אם יש שריפה – להתרחק ולהגיד לכבאים שזה רכב חשמלי.</p></article>
+   <article class="it" id="roadside" data-k="שירותי דרך מוקד חירום 24 שעות גרר תקלה פנצר מצבר חינם"><h3>שירותי דרך: 1-700-701-500</h3><p>שירות המוקד ניתן חינם. בתקלה בדרך הם מארגנים גרר למוסך, מחליפים מצבר במקום, ועוזרים עם מונית או טלפונים. גרירה שאינה באחריות או בביטוח – בתשלום. כדאי להכין מספר שלדה (VIN) ומיקום מדויק.</p></article>
+   <article class="it" id="tow-truck" data-k="גרר גרירת הרכב משאית גרר מצב גרירה towing mode נקודת גרירה וו"><figure class="pic"><img src="img/tow-point.jpg" alt="נקודת הגרירה הקדמית" loading="lazy"></figure><h3>אם צריך גרר</h3><p>רק על משאית עם משטח. לפני ההעמסה: מרכז הרכב ← <span class="en">Safety Maintenance</span> ← <span class="en">Towing Mode</span> (רכב פתוח, ב-P, רגל על הבלם) – הרכב עובר ל-N ובלם היד משתחרר. וו הגרירה בארגז הכלים; נקודת החיבור מתחת לצד ימין של הפגוש הקדמי.</p></article>
+   <article class="it" id="dead" data-k="רכב לא נדלק לא מתעורר מצבר 12 וולט מסך שחור תקלה דלת לא נפתחת אין חשמל"><figure class="pic"><img src="img/tailgate-emergency.jpg" alt="פתיחת חירום של דלת המטען" loading="lazy"></figure><h3>אין חשמל</h3><p>גם לרכב חשמלי יש מצבר 12 וולט. מסך שחור? מוקד 1-700-701-500. מבפנים – הדלתות נפתחות בידית הפנימית. דלת המטען: מקפלים מושב אחורי, מסירים את המכסה בדלת, מסובבים את הידית הלבנה ודוחפים.</p></article>
+   <article class="it" id="low-bat" data-k="סוללה נמוכה אחוז נמוך נגמר טווח נגמרת הסוללה בדרך"><h3>הסוללה כמעט ריקה</h3><p>מצב חסכוני, פחות מיזוג, ועמדת טעינה בניווט. אם הסוללה מתרוקנת לגמרי – הרכב לא יכול לטעון את עצמו בנסיעה, וצריך גרר לעמדה.</p></article>
+  </div>
+ </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--gr);color:#fff;font-family:Rubik;font-weight:500}
+td.num{white-space:nowrap;font-weight:700}
+.src{font-size:14px;color:var(--mut);margin-top:10px}
+</style>
+<section class="band ch alt" id="ch-spec" data-ch="המספרים">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-table"/></svg><div><h2>המספרים של ה-Max</h2><p>לרגעים שבהם מישהו בארוחת שישי שואל "כמה כוחות סוס יש לו?"</p></div></div>
+  <div class="it" id="spec" data-k="מפרט טכני נתונים כוחות סוס הספק מומנט תאוצה מהירות מרבית משקל סוללה מחיר מקס">
+  <table class="stack">
+   <thead><tr><th>נתון</th><th>S05 Max (הנעה אחורית)</th></tr></thead>
+   <tbody>
+    <tr><td>מנוע</td><td>200 קילוואט (272 כ״ס), 290 ניוטון־מטר</td></tr>
+    <tr><td>0–100 קמ״ש</td><td class="num">כ-7.5 שנ׳</td></tr>
+    <tr><td>מהירות מרבית</td><td class="num">180 קמ״ש</td></tr>
+    <tr><td>סוללה</td><td>68.82 קוט״ש, ליתיום־ברזל־פוספט, 379 וולט</td></tr>
+    <tr><td>טווח WLTP / צריכה</td><td>485 ק״מ / 15.9 קוט״ש ל-100 ק״מ</td></tr>
+    <tr><td>טעינה ביתית / מהירה</td><td>עד 11 / עד 200 קילוואט</td></tr>
+    <tr><td>V2L</td><td>220 וולט, עד 6 קילוואט</td></tr>
+    <tr><td>מידות</td><td>4,598 × 1,900 × 1,600 מ״מ</td></tr>
+    <tr><td>בסיס גלגלים / קוטר סיבוב</td><td>2,880 מ״מ / 11.5 מ׳</td></tr>
+    <tr><td>משקל עצמי / כולל</td><td>1,940 / 2,370 ק״ג</td></tr>
+    <tr><td>תא מטען / פרונק</td><td>492 ליטר / 159 ליטר (עד 25 ק״ג)</td></tr>
+    <tr><td>צמיגים</td><td>245/45 R20, לחץ 2.9 בר (42 PSI)</td></tr>
+    <tr><td>גרירה</td><td>1,600 ק״ג</td></tr>
+    <tr><td>מחיר מחירון</td><td class="num">₪159,990</td></tr>
+    <tr><td>אחריות</td><td>6 שנים; סוללה 8 שנים / 150 אלף ק״מ</td></tr>
+   </tbody>
+  </table>
+  <div class="src">המקור העיקרי: מדריך התפעול והשירות של מכשירי תנועה (מהדורה 11/2025). מחיר, תאוצה ואחריות: נתוני היבואן ומבחני דרכים. במקרה של סתירה – הספר הרשמי קובע.</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ph-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ph{position:relative;aspect-ratio:4/3;border-radius:18px;border:2px dashed #c6ccd4;background:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:var(--mut);cursor:pointer;padding:10px}
+.ph:focus-within{border-color:var(--acc)}
+.ph svg{width:30px;height:30px;color:var(--acc-ink)}.ph b{color:var(--ink);font-size:15px}
+.ph input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.has{border-style:solid;border-color:var(--line)}
+.ph .rm{position:absolute;top:8px;inset-inline-start:8px;z-index:2;background:rgba(23,32,43,.75);color:#fff;border:0;border-radius:999px;font:inherit;font-size:13px;padding:5px 10px;min-height:32px;cursor:pointer;display:none}
+.ph.has .rm{display:block}
+.ph .cap{position:absolute;bottom:0;inset-inline:0;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-weight:600;padding:18px 10px 8px;display:none;z-index:1}
+.ph.has .cap{display:block}
+@media(max-width:760px){.ph-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.mine label{display:block;font-size:15px;color:var(--mut)}
+.mine input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;margin-top:4px}
+.mine input:focus-visible{outline:3px solid var(--acc)}
+.foot{background:var(--sil);text-align:center;color:#3d4653}
+.foot b{font-family:Rubik;color:var(--gr);font-size:22px;display:block;margin-bottom:6px}
+</style>
+<section class="band ch" id="ch-photos" data-ch="התמונות שלי">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-photo"/></svg><div><h2>התמונות של הרכב שלך</h2><p>התמונה "מבחוץ" תחליף את התמונה בראש הדף.</p></div></div>
+  <div class="ph-grid it" id="photos" data-k="תמונות תמונה צילום להעלות להוסיף תמונה אמיתית">
+   <label class="ph" data-slot="out"><input type="file" accept="image/*"><svg><use href="#i-photo"/></svg><b>מבחוץ</b><span>הרכב האפור במלוא הדרו</span><img alt=""><span class="cap">מבחוץ</span><button class="rm" type="button">הסרה</button></label>
+   <label class="ph" data-slot="dash"><input type="file" accept="image/*"><svg><use href="#i-photo"/></svg><b>תא הנהגת</b><span>ההגה והמסך</span><img alt=""><span class="cap">תא הנהגת</span><button class="rm" type="button">הסרה</button></label>
+   <label class="ph" data-slot="screen"><input type="file" accept="image/*"><svg><use href="#i-photo"/></svg><b>המסך</b><span>מסך הבית שלך</span><img alt=""><span class="cap">המסך</span><button class="rm" type="button">הסרה</button></label>
+   <label class="ph" data-slot="trunk"><input type="file" accept="image/*"><svg><use href="#i-photo"/></svg><b>רגע משפחתי</b><span>הטיול הראשון</span><img alt=""><span class="cap">רגע משפחתי</span><button class="rm" type="button">הסרה</button></label>
+  </div>
+  <p id="phMsg" style="color:var(--mut);font-size:14px;margin-top:10px">התמונות נשמרות בדפדפן של המכשיר הזה בלבד.</p>
+ </div>
+</section>
+
+<section class="band ch alt" id="ch-mine" data-ch="הפרטים שלי">
+ <div class="wrap">
+  <div class="chh"><svg><use href="#i-heart"/></svg><div><h2>הפרטים שלי</h2><p>מלאי פעם אחת – וזה יישמר בדפדפן הזה. כשצריך מספר בלחץ, הוא כאן.</p></div></div>
+  <div class="it" id="mine" data-k="פרטים אישיים מספר רישוי ביטוח טלפון מוסך טיפול הבא מספר שלדה vin">
+   <div class="mine">
+    <div><label for="f-plate">מספר רכב</label><input id="f-plate" data-f></div>
+    <div><label for="f-vin">מספר שלדה (VIN)</label><input id="f-vin" data-f placeholder="על לוחית בעמוד C הימני"></div>
+    <div><label for="f-ins">חברת ביטוח וטלפון</label><input id="f-ins" data-f></div>
+    <div><label for="f-pol">מספר פוליסה</label><input id="f-pol" data-f></div>
+    <div><label for="f-svc">מרכז השירות שלי</label><input id="f-svc" data-f></div>
+    <div><label for="f-next">טיפול הבא</label><input id="f-next" data-f placeholder="תאריך או ק״מ"></div>
+    <div><label for="f-wall">רשת טעינה / קוד עמדה</label><input id="f-wall" data-f></div>
+    <div><label for="f-note">הערות</label><input id="f-note" data-f></div>
+   </div>
+   <div class="small" id="saved">הפרטים נשמרים רק במכשיר הזה.</div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band foot">
+ <b>נסיעות טובות, איילת.</b>
+ <div>שהטעינה תמיד תספיק, החניה תמיד תהיה קרובה, והמזגן תמיד על הטמפרטורה שלך.</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+let store=null;try{store=window.localStorage;store.setItem('_t','1');store.removeItem('_t')}catch(e){store=null}
+const get=k=>{try{return store?store.getItem(k):null}catch(e){return null}};
+const put=(k,v)=>{try{if(!store)return false;if(v==null)store.removeItem(k);else store.setItem(k,v);return true}catch(e){return false}};
+
+/* ---------- photos ---------- */
+const heroImg=$('#heroImg'),heroCap=$('#heroCap'),HERO_SRC=heroImg.getAttribute('src'),HERO_CAP=heroCap.textContent;
+function showPhoto(lab,src){const img=lab.querySelector('img');if(src){img.src=src;lab.classList.add('has')}else{img.removeAttribute('src');lab.classList.remove('has')}if(lab.dataset.slot==='out'){heroImg.src=src||HERO_SRC;heroCap.textContent=src?'הרכב של איילת.':HERO_CAP}}
+function shrink(file,cb){const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=1100,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);cb(c.toDataURL('image/jpeg',.78))};im.onerror=()=>{URL.revokeObjectURL(url);$('#phMsg').textContent='לא הצלחתי לקרוא את התמונה. נסי תמונה אחרת (JPG או PNG).'};im.src=url}
+document.querySelectorAll('.ph').forEach(lab=>{
+ const k='s05-ph-'+lab.dataset.slot,v=get(k);if(v)showPhoto(lab,v);
+ lab.querySelector('input').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;shrink(f,d=>{showPhoto(lab,d);$('#phMsg').textContent=put(k,d)?'נשמר במכשיר הזה ✓':'התמונה מוצגת, אבל אין מקום לשמור אותה בדפדפן הזה.'});e.target.value=''});
+ lab.querySelector('.rm').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showPhoto(lab,null);put(k,null)});
+});
+
+/* ---------- menu tabs ---------- */
+const mg=$('#mgrid');
+$('#mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#mtabs button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+ const t=b.dataset.t;mg.classList.toggle('all',t==='all');mg.querySelectorAll('.it').forEach(it=>it.classList.toggle('on',it.dataset.t===t))});
+
+/* ---------- calculator ---------- */
+const CAP=68.8,KM_PER_KWH=5.5;
+const from=$('#from'),to=$('#to'),ch=$('#ch'),pr=$('#pr');
+const fmtH=h=>{if(h<1){return 'כ־'+Math.max(5,Math.round(h*60/5)*5)+' דקות'}const r=Math.round(h*2)/2;return 'כ־'+(r%1?r.toFixed(1):r)+' שעות'};
+function dcTime(a,b){let m=0;const seg=(lo,hi,kw)=>{const x=Math.max(0,Math.min(b,hi)-Math.max(a,lo));m+=x/100*CAP/kw*60};seg(0,80,120);seg(80,90,55);seg(90,100,25);return m/60}
+function calc(){
+ let a=+from.value,b=+to.value;if(b<=a){b=Math.min(100,a+5);to.value=b}
+ $('#fromV').textContent=a+'%';$('#toV').textContent=b+'%';
+ const kwh=(b-a)/100*CAP,p=Math.max(0,parseFloat(pr.value)||0),cost=kwh*p*1.08;
+ const h=ch.value==='dc'?dcTime(a,b):kwh/(parseFloat(ch.value)*0.9);
+ $('#cost').textContent='₪'+(cost<10?cost.toFixed(1):Math.round(cost));
+ $('#kwh').textContent=kwh.toFixed(1)+' קוט״ש';$('#time').textContent=fmtH(h);
+ $('#km').textContent='כ־'+Math.round(kwh*KM_PER_KWH)+' ק״מ';
+ const bi=$('#bi'),bb=$('#bb');bi.style.insetInlineStart='0';bi.style.width=b+'%';bb.style.insetInlineStart='0';bb.style.width=a+'%';
+ $('#joke').textContent=cost<15?'פחות ממנה של שקשוקה. כולל הנסיעה למסעדה.':cost<40?'בערך קפה ומאפה – לכמה ימים של נסיעות.':cost<80?'כמו ארוחה טובה. אבל הרכב לא משאיר כלים בכיור.':'מחיר של יום כיף. לשבוע שלם של נסיעות.';
+}
+[from,to,ch,pr].forEach(e=>e.addEventListener('input',calc));calc();
+
+
+/* ---------- personal details ---------- */
+document.querySelectorAll('[data-f]').forEach(inp=>{
+ const v=get('s05-'+inp.id);if(v)inp.value=v;
+ inp.addEventListener('input',()=>{if(put('s05-'+inp.id,inp.value))$('#saved').textContent='נשמר במכשיר הזה ✓'});
+});
+if(!store)$('#saved').textContent='הדפדפן הזה לא מאפשר שמירה – כדאי לצלם את המסך אחרי שממלאים.';
+
+/* ---------- smart search ---------- */
+const FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+const norm=s=>s.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/[ךםןףץ]/g,c=>FIN[c]).replace(/[׳'״"`.,:;!?()\-–—/←]/g,' ').replace(/\s+/g,' ').trim();
+const SYN=[
+ ['טעינה','להטעין','טוען','חשמל','שקע','עמדה','כבל','וולבוקס','לטעון','charge'],
+ ['מפתח','שלט','לנעול','נעילה','לפתוח','פתיחה','קיילס'],
+ ['מראה','מראות','מראת','לכוון','כיוון','לכוונ'],
+ ['פרונק','בגאז קדמי','מכסה קדמי','תא קדמי','מכסה מנוע'],
+ ['בגאז','תא מטען','מטען אחורי','מזוודות','טרנק'],
+ ['מזגן','מיזוג','קירור','חימום','אקלים','טמפרטורה'],
+ ['צמיג','צמיגים','אוויר','פנצר','גלגל','גלגלים'],
+ ['טווח','קילומטר','סוללה','בטריה','אחוז'],
+ ['תאונה','חירום','גרר','שירותי דרך','מצוקה','תקוע','תקלה'],
+ ['וינקרים','מהבהבים','אורות חירום','ווינקרים','ארבע'],
+ ['מצלמה','מצלמות','חניה','רוורס','אחורה','לחנות'],
+ ['צפצוף','צפצופים','מצפצף','ביפ','התראה','התראות','רעש','מציק','להשתיק','זמזום','צליל'],
+ ['טלפון','אייפון','קארפליי','אנדרואיד','בלוטות','carplay','android'],
+ ['ילד','ילדים','תינוק','איזופיקס','בוסטר'],
+ ['מחיר','עולה','עלות','כסף','שקל','כמה עולה','תעריף'],
+ ['שיוט','קרוז','אדפטיבי','פקק','פקקים','acc','iacc'],
+ ['קומקום','v2l','קפה','חשמל החוצה','מתאם','פריקה'],
+ ['מהירות','לוח שעונים','שעונים','hud','שמשה'],
+ ['מושב','מושבים','משענת','תנוחה'],
+ ['שטיפה','לשטוף','ניקוי','מכונת שטיפה','car wash'],
+ ['רגנרציה','דוושה אחת','האטה','recuperation'],
+ ['כפפות','תא כפפות','אחסון','איפה שמים'],
+ ['הגדרות','תפריט','תפריטים','settings','אפשרויות'],
+ ['קמפינג','לישון','שינה','תנומה','nap','camping'],
+ ['הגה','כפתורים בהגה','כפתורי הגה','מקש'],
+ ['קולי','דיבור','לדבר','היי דיפאל','voice'],
+ ['תמונה','תמונות','צילום','להעלות'],
+ ['מגב','מגבים','גשם','wiper'],
+ ['פנסים','תאורה','אורות','אור גבוה','lights'],
+ ['הילוך','הילוכים','ידית הילוכים','רוורס','נייטרל'],
+ ['שקע','usb','מטען טלפון','12 וולט']
+].map(g=>g.map(norm));
+const PFX=['וכש','שה','וה','כש','לה','מה','בה','ה','ו','ב','ל','מ','ש','כ'];
+const items=[...document.querySelectorAll('.it')].map(el=>{
+ const h=el.querySelector('h3')?.textContent||el.closest('[data-ch]')?.dataset.ch||'';
+ const body=el.textContent;
+ return{el,h,ch:el.closest('[data-ch]')?.dataset.ch||'',nh:norm(h),nk:norm(el.dataset.k||''),nb:norm(body),raw:body.replace(/\s+/g,' ').trim()};
+});
+const VOC=[...new Set(items.flatMap(i=>(i.nh+' '+i.nk+' '+i.nb).split(' ')).filter(w=>w.length>2))];
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+function variants(t){
+ const v=new Set([t]);
+ for(const p of PFX){if(t.startsWith(p)&&t.length-p.length>=2){v.add(t.slice(p.length));break}}
+ if(t.endsWith('ים')||t.endsWith('ות'))v.add(t.slice(0,-2));
+ for(const x of [...v])for(const g of SYN)if(g.some(w=>w===x||(x.length>3&&w.startsWith(x))||(w.length>3&&x.startsWith(w))))g.forEach(w=>v.add(w));
+ if(t.length>=4)for(const w of VOC)if(lev(t,w)===1)v.add(w);
+ return[...v];
+}
+const STOP=new Set(['איך','מה','למה','איפה','את','של','על','זה','יש','אני','לי','עם','כמה','אם','או','גם','הוא','היא','רוצה','צריך','צריכה','עושים','מתי','מצב']);
+function search(q){
+ let toks=norm(q).split(' ').filter(t=>t&&!STOP.has(t));
+ if(!toks.length)toks=norm(q).split(' ').filter(Boolean);
+ if(!toks.length)return[];
+ const vs=toks.map(variants);
+ return items.map(it=>{
+  let s=0,hit=0;
+  vs.forEach(vv=>{let best=0;vv.forEach((w,k)=>{if(w.length<2)return;const sc=((it.nh.includes(w)?6:0)+(it.nk.includes(w)?4:0)+(it.nb.includes(w)?1.5:0))*(k<2?1.4:1);if(sc>best)best=sc});if(best){hit++;s+=best}});
+  s*=hit/vs.length;if(norm(it.h).includes(norm(q)))s+=8;
+  return{it,s,hit};
+ }).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,8);
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function snippet(raw,q){
+ const words=norm(q).split(' ').filter(w=>w.length>2&&!STOP.has(w)).flatMap(w=>{const o=[w];for(const p of PFX)if(w.startsWith(p)&&w.length-p.length>2){o.push(w.slice(p.length));break}return o});
+ let txt=raw.slice(0,150);const low=norm(raw);
+ for(const w of words){const i=low.indexOf(w);if(i>40){txt='…'+raw.slice(Math.max(0,i-40),i+120);break}}
+ let h=esc(txt.length<raw.length&&!txt.endsWith('…')?txt+'…':txt);
+ for(const w of words.sort((a,b)=>b.length-a.length)){try{h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g'),'<mark>$1</mark>')}catch(e){}}
+ return h;
+}
+const qi=$('#q'),res=$('#res');let cur=[],sel=-1;
+function render(){
+ const q=qi.value.trim();if(!q){res.classList.remove('on');return}
+ cur=search(q);sel=cur.length?0:-1;
+ res.innerHTML=cur.length?cur.map((r,i)=>'<button role="option" data-i="'+i+'"'+(i===0?' class="sel"':'')+'><b>'+esc(r.it.h)+'</b><small>'+esc(r.it.ch)+' · '+snippet(r.it.raw.replace(r.it.h,'').trim(),q)+'</small></button>').join(''):'<div class="none">לא מצאתי, אבל לא מוותרים. נסי מילה אחרת – למשל "טעינה", "מראות" או "מזגן".</div>';
+ res.classList.add('on');
+}
+function go(i){
+ const r=cur[i];if(!r)return;res.classList.remove('on');qi.blur();
+ if(r.it.el.closest('#mgrid')&&getComputedStyle(r.it.el).display==='none')$('#mtabs button[data-t=all]').click();
+ r.it.el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+ document.querySelectorAll('.flash').forEach(e=>e.classList.remove('flash'));r.it.el.classList.add('flash');setTimeout(()=>r.it.el.classList.remove('flash'),2600);
+}
+qi.addEventListener('input',render);
+qi.addEventListener('focus',()=>{if(qi.value.trim())render()});
+qi.addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!cur.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+cur.length)%cur.length;res.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('sel',i===sel))}
+ else if(e.key==='Enter'){e.preventDefault();go(sel<0?0:sel)}
+ else if(e.key==='Escape'){res.classList.remove('on')}
+});
+res.addEventListener('mousedown',e=>e.preventDefault());
+res.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))res.classList.remove('on')});
+$('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qi.value=b.textContent;cur=search(b.textContent);go(0)});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==qi&&!/input|select|textarea/i.test(document.activeElement.tagName)){e.preventDefault();qi.focus()}});
+}
+
+</script>
+</body>
+</html>
